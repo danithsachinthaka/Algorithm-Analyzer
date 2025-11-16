@@ -3,7 +3,7 @@ import java.util.Random;
 
 public class Member3_BubbleSort {
 
-    // The required input sizes for this assignment
+    
     private static final int[] INPUT_SIZES = {100, 500, 1000};
     private static final Random RAND = new Random();
 
@@ -19,12 +19,12 @@ public class Member3_BubbleSort {
         System.out.println("--------------------------------");
 
         for (int size : INPUT_SIZES) {
-            // Use a FRESH COPY for each test to ensure the array is unsorted every time.
+            
             int[] data = generateRandomArray(size);
             int[] arrayToSort = Arrays.copyOf(data, data.length);
 
             long startTime = System.nanoTime();
-            // Call the algorithm
+           
             bubbleSort(arrayToSort);
             long endTime = System.nanoTime();
 
@@ -34,9 +34,7 @@ public class Member3_BubbleSort {
         System.out.println("--------------------------------");
     }
     
-    /**
-     * Sorts an array using the Bubble Sort algorithm. (O(n^2) average/worst case)
-     */
+   
     public static void bubbleSort(int[] arr) {
         int n = arr.length;
         for (int i = 0; i < n - 1; i++) {
@@ -51,7 +49,7 @@ public class Member3_BubbleSort {
         }
     }
 
-    // Helper method
+  
     public static int[] generateRandomArray(int size) {
         int[] arr = new int[size];
         for (int i = 0; i < size; i++) {
