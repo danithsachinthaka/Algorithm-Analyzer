@@ -1,0 +1,124 @@
+import java.util.Arrays;
+import java.util.Random;
+
+
+public class LinearSearchAnalysis {
+    
+   
+    public static int linearSearch(int[] arr, int key) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == key) {
+                return i; 
+            }
+        }
+        return -1; 
+    }
+    
+    
+    public static int[] generateRandomArray(int size) {
+        Random rand = new Random(42); 
+        int[] arr = new int[size];
+        for (int i = 0; i < size; i++) {
+            arr[i] = rand.nextInt(1000); 
+        }
+        return arr;
+    }
+    
+   
+    public static void measureLinearSearchPerformance() {
+        System.out.println("=========================================");
+        System.out.println("Algorithm: Linear Search");
+        System.out.println("=========================================");
+        System.out.println("| Input Size | Time (milliseconds) |");
+        System.out.println("|------------|---------------------|");
+        
+        int[] inputSizes = {100, 500, 1000};
+        Random rand = new Random(42);
+        
+        for (int size : inputSizes) {
+            
+            int[] randomArray = generateRandomArray(size);
+            
+           
+            int searchKey = randomArray[rand.nextInt(size)];
+            
+          
+            long startTime = System.nanoTime();
+            
+           
+            int result = linearSearch(randomArray, searchKey);
+            
+            
+            long endTime = System.nanoTime();
+            
+           
+            double timeInMilliseconds = (endTime - startTime) / 1_000_000.0;
+            
+           
+            System.out.printf("| %-11d | %-19.4f |\n", size, timeInMilliseconds);
+        }
+        System.out.println("=========================================");
+    }
+    
+   
+    public static void additionalTests() {
+        System.out.println("\nAdditional Test Results:");
+        System.out.println("| Input Size | Best Case | Worst Case |");
+        System.out.println("|------------|-----------|------------|");
+        
+        int[] sizes = {100, 500, 1000};
+        
+        for (int size : sizes) {
+            int[] arr = generateRandomArray(size);
+            
+           
+            long startTime1 = System.nanoTime();
+            linearSearch(arr, arr[0]);
+            long endTime1 = System.nanoTime();
+            double bestCase = (endTime1 - startTime1) / 1_000_000.0;
+            
+           
+            long startTime2 = System.nanoTime();
+            linearSearch(arr, arr[size-1]);
+            long endTime2 = System.nanoTime();
+            double worstCase = (endTime2 - startTime2) / 1_000_000.0;
+            
+            System.out.printf("| %-11d | %-9.4f | %-10.4f |\n", 
+                            size, bestCase, worstCase);
+        }
+    }
+    
+    public static void verifySearch() {
+        System.out.println("\nSearch Verification:");
+        int[] testArray = {10, 25, 30, 45, 50, 65, 70, 85, 90, 100};
+        int key = 65;
+        
+        int result = linearSearch(testArray, key);
+        
+        if (result != -1) {
+            System.out.println("Element " + key + " found at index: " + result);
+        } else {
+            System.out.println("Element " + key + " not found in array");
+        }
+        
+       
+        System.out.println("Array: " + Arrays.toString(testArray));
+    }
+    
+    
+    public static void main(String[] args) {
+        System.out.println("LINEAR SEARCH PERFORMANCE ANALYSIS");
+        System.out.println("Team Member 1 Implementation\n");
+        
+        
+        measureLinearSearchPerformance();
+        
+        
+        additionalTests();
+        
+       
+        verifySearch();
+        
+        System.out.println("\nAnalysis completed successfully!");
+    }
+}
